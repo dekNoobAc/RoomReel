@@ -1,0 +1,13 @@
+# Rust build artifacts
+target/
+
+# Environment — never bake secrets into the image
+.env
+.env.*
+env.json
+
+# Output files from pipeline runs
+output/
+
+# Dev tools
+.vscode/
