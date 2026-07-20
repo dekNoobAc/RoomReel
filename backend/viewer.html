@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomReel — Pipeline Reasoning Trail</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d0d0d;
+      color: #e8e8e8;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; }
+    header p  { color: #888; margin-top: 8px; font-size: 0.95rem; }
+
+    .trail {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      padding: 28px 0;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 68px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #333, #222);
+    }
+
+    .icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      z-index: 1;
+    }
+
+    .body { flex: 1; }
+    .label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 6px;
+    }
+    .title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f0f0f0;
+      margin-bottom: 6px;
+    }
+    .detail {
+      font-size: 0.875rem;
+      color: #999;
+      line-height: 1.6;
+    }
+    .detail span { color: #c8c8c8; }
+    .tag {
+      display: inline-block;
+      background: #1e1e1e;
+      border: 1px solid #2e2e2e;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      color: #aaa;
+      margin: 2px 2px 2px 0;
+    }
+
+    .media-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .media-row img {
+      width: 220px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #2a2a2a;
+    }
+    .media-label {
+      font-size: 0.72rem;
+      color: #666;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    video {
+      margin-top: 12px;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 8px;
+      border: 1px solid #2a2a2a;
+    }
+
+    .beat {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #141414;
+      border-left: 2px solid #333;
+      border-radius: 0 6px 6px 0;
+    }
+    .beat-num { font-size: 0.7rem; color: #555; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
+    .beat-desc { font-size: 0.82rem; color: #777; margin-top: 2px; }
+    .beat-narration { font-size: 0.88rem; color: #c8c8c8; margin-top: 4px; font-style: italic; }
+
+    .storyboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .sb-panel {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .sb-beat-num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #e0a040;
+      margin-bottom: 6px;
+    }
+    .sb-timing {
+      font-size: 0.68rem;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .sb-desc { font-size: 0.8rem; color: #777; line-height: 1.5; margin-bottom: 6px; }
+    .sb-narration { font-size: 0.82rem; color: #ccc; font-style: italic; line-height: 1.4; border-top: 1px solid #222; padding-top: 6px; }
+
+    .hook-line {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      border-left: 3px solid #e0a040;
+      padding-left: 12px;
+      margin: 8px 0;
+    }
+
+    .publisher-box {
+      margin-top: 10px;
+      background: #141414;
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .publisher-caption { font-size: 0.9rem; color: #ddd; line-height: 1.5; }
+    .publisher-cta { margin-top: 8px; font-size: 0.85rem; color: #e0a040; font-weight: 600; }
+    .publisher-tags { margin-top: 8px; }
+
+    .error {
+      max-width: 760px;
+      margin: 40px auto;
+      background: #1a0a0a;
+      border: 1px solid #5c1a1a;
+      border-radius: 10px;
+      padding: 24px;
+      color: #f88;
+    }
+    .error code { display: block; margin-top: 12px; font-size: 0.85rem; color: #aaa; font-family: monospace; }
+
+    .empty { color: #555; font-style: italic; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎬 RoomReel</h1>
+  <p>Multi-agent reasoning trail — one room photo → personalized property reel</p>
+</header>
+
+<div class="trail" id="trail">
+  <p class="empty" style="text-align:center">Loading output.json…</p>
+</div>
+
+<script>
+fetch('./output.json')
+  .then(r => {
+    if (!r.ok) throw new Error(`HTTP ${r.status} — make sure output.json is in the same folder as this file and you're serving it via a local server (e.g. npx serve .)`);
+    return r.json();
+  })
+  .then(render)
+  .catch(err => {
+    document.getElementById('trail').innerHTML = `
+      <div class="error">
+        <strong>Could not load output.json</strong>
+        <p style="margin-top:8px;color:#ccc">Run the pipeline first, then open this page from the <code>backend/</code> folder using a local server:</p>
+        <code>cd backend &amp;&amp; npx serve .</code>
+        <p style="margin-top:8px;color:#888;font-size:0.82rem">Error: ${err.message}</p>
+      </div>`;
+  });
+
+function tag(v) { return `<span class="tag">${v}</span>`; }
+function tags(arr) { return (arr || []).map(tag).join(''); }
+
+function render(d) {
+  const trail = document.getElementById('trail');
+  const steps = [];
+
+  // ── Step 1: Input image ──────────────────────────────────────────────────
+  steps.push(`
+    <div class="step">
+      <div class="icon">📷</div>
+      <div class="body">
+        <div class="label">Input</div>
+        <div class="title">Room Photo</div>
+        <div class="detail"><span>${d.image_path || '—'}</span></div>
+      </div>
+    </div>`);
+
+  // ── Step 2: Image Understanding ──────────────────────────────────────────
+  const room = d.room_description;
+  if (room) {
+    steps.push(`
+      <div class="step">
+        <div class="icon">🔍</div>
+        <div class="body">
+          <div class="label">Agent 1 — Image Understanding · qwen3.7-plus (vision)</div>
+          <div class="title">${room.room_type} · ${room.size} · ${room.condition}</div>
+          <div class="detail">
+            Lighting: <span>${room.lighting}</span><br/>
+            Style cues: ${tags(room.style_cues)}
+            <br/>Existing furniture: ${tags(room.existing_furniture)}
+          </div>
+        </div>
+      </div>`);
+  }
+
+  // ── Step 3: Persona ──────────────────────────────────────────────────────
+  const persona = d.persona;
+  if (persona) {
+    steps.push(`
+      <div class="step">
+        <div class="icon">👤</div>
+        <div class="body">
+          <div class="label">Agent 2 — Persona · qwen3.7-max</div>
+          <div class="title">${persona.persona}</div>
+          <div class="detail">${persona.reasoning}</div>
+        </div>
+      </div>`);
+  }
+
+  // ── Step 4: Design ───────────────────────────────────────────────────────
+  const design = d.design;
+  if (design) {
+    steps.push(`
+      <div class="step">
+        <div class="icon">🎨</div>
+        <div class="body">
+          <div class="label">Agent 3 — Design · qwen3.7-max</div>
+          <div class="title">${design.style}</div>
+          <div class="detail">
+            Palette: ${tags(design.palette)}<br/>
+            Furniture: ${tags(design.furniture_needed)}<br/>
+            <span style="color:#666;font-size:0.82rem;margin-top:4px;display:block">${design.reasoning}</span>
+          </div>
+        </div>
+      </div>`);
+  }
+
+  // ── Step 5: Staged image (before / after) ────────────────────────────────
+  const stagedUrl = d.staged_image_url;
+  steps.push(`
+    <div class="step">
+      <div class="icon">✏️</div>
+      <div class="body">
+        <div class="label">Agent 4 — Scene Staging · wan2.7-image-pro (image-edit)</div>
+        <div class="title">Structure preserved · Furniture replaced</div>
+        <div class="detail" style="margin-bottom:4px">Walls, floors, windows, lighting kept as-is. Only furniture swapped.</div>
+        <div class="media-row">
+          <div>
+            <img src="${d.image_path || ''}" onerror="this.style.display='none'" alt="Before" />
+            <div class="media-label">Before</div>
+          </div>
+          <div>
+            <img src="output/staged_room.png" onerror="this.style.display='none'" alt="After" />
+            <div class="media-label">After</div>
+          </div>
+        </div>
+      </div>
+    </div>`);
+
+  // ── Step 6: Story ────────────────────────────────────────────────────────
+  const story = d.story;
+  if (story) {
+    const beatsHtml = (story.beats || []).map(b => `
+      <div class="beat">
+        <div class="beat-num">Beat ${b.beat}</div>
+        <div class="beat-desc">${b.description}</div>
+        <div class="beat-narration">"${b.narration}"</div>
+      </div>`).join('');
+
+    steps.push(`
+      <div class="step">
+        <div class="icon">📖</div>
+        <div class="body">
+          <div class="label">Agent 5 — Story · qwen3.7-max</div>
+          <div class="title">${story.character}</div>
+          <div class="hook-line">"${story.hook}"</div>
+          ${beatsHtml}
+          <div class="detail" style="margin-top:10px;color:#666;">Arc: ${story.emotional_arc}</div>
+        </div>
+      </div>`);
+  }
+
+  // ── Storyboard ───────────────────────────────────────────────────────────
+  if (story && story.beats && story.beats.length > 0) {
+    const totalDur = 15;
+    const beatDur = totalDur / story.beats.length;
+    const panels = story.beats.map((b, i) => {
+      const t0 = (i * beatDur).toFixed(0);
+      const t1 = ((i + 1) * beatDur).toFixed(0);
+      return `
+        <div class="sb-panel">
+          <div class="sb-beat-num">Beat ${b.beat}</div>
+          <div class="sb-timing">${t0}s — ${t1}s</div>
+          <div class="sb-desc">${b.description}</div>
+          <div class="sb-narration">"${b.narration}"</div>
+        </div>`;
+    }).join('');
+
+    steps.push(`
+      <div class="step">
+        <div class="icon">🎞️</div>
+        <div class="body">
+          <div class="label">Storyboard — 3 beats · 5 s each · subtitles burned into final reel</div>
+          <div class="title">Scene breakdown</div>
+          <div class="storyboard">${panels}</div>
+        </div>
+      </div>`);
+  }
+
+  // ── Step 7: Video ────────────────────────────────────────────────────────
+  steps.push(`
+    <div class="step">
+      <div class="icon">🎬</div>
+      <div class="body">
+        <div class="label">Agent 6 — Video Generation · happyhorse-1.1-i2v · 15 s · 9:16</div>
+        <div class="title">Cinematic image-to-video</div>
+        ${d.video_url ? `<div class="detail" style="margin-bottom:8px">Source: <a href="${d.video_url}" style="color:#888" target="_blank">remote URL</a></div>` : ''}
+        <video src="output/reel.mp4" controls muted loop playsinline></video>
+      </div>
+    </div>`);
+
+  // ── Step 8: TTS ──────────────────────────────────────────────────────────
+  if (d.audio_url) {
+    steps.push(`
+      <div class="step">
+        <div class="icon">🎙️</div>
+        <div class="body">
+          <div class="label">Agent 7 — Text-to-Speech · qwen3-tts-flash</div>
+          <div class="title">Voiceover synthesised</div>
+          <audio controls src="output/voiceover.wav" style="margin-top:10px;width:100%;max-width:360px"></audio>
+        </div>
+      </div>`);
+  }
+
+  // ── Step 9: Publisher ────────────────────────────────────────────────────
+  const pub_ = d.publisher;
+  if (pub_) {
+    steps.push(`
+      <div class="step">
+        <div class="icon">📣</div>
+        <div class="body">
+          <div class="label">Agent 8 — Publisher · qwen3.7-max</div>
+          <div class="title">Social media post ready</div>
+          <div class="publisher-box">
+            <div class="publisher-caption">${pub_.caption}</div>
+            <div class="publisher-cta">${pub_.cta}</div>
+            <div class="publisher-tags">${tags(pub_.hashtags)}</div>
+          </div>
+        </div>
+      </div>`);
+  }
+
+  // ── Final reel ───────────────────────────────────────────────────────────
+  steps.push(`
+    <div class="step">
+      <div class="icon">✅</div>
+      <div class="body">
+        <div class="label">Output — video + voiceover + subtitles</div>
+        <div class="title">Final Reel — 15 s · music + voice · subtitles on</div>
+        <video src="output/final_reel.mp4" controls loop playsinline style="margin-top:10px">
+          <track kind="subtitles" src="output/final_reel.vtt" srclang="en" label="English" default />
+        </video>
+        <div class="detail" style="margin-top:8px;color:#555;font-size:0.78rem">
+          Enable captions (CC button) to see beat narrations as subtitles.
+        </div>
+      </div>
+    </div>`);
+
+  trail.innerHTML = steps.join('');
+}
+</script>
+</body>
+</html>
