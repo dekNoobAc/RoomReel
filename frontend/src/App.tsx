@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { runPipelineUpload, runPipelineUrl, getJob } from './api'
+import { runPipelineUpload, runPipelineUrl, getJob, API_BASE } from './api'
+
+const assetUrl = (path: string) =>
+  path.startsWith('http') ? path : `${API_BASE}/${path.replace(/^\//, '')}`
 import type { JobResponse } from './types'
 
 type AppState = 'idle' | 'running' | 'done' | 'failed'
@@ -207,8 +210,8 @@ function Results({ job, onReset }: { job: JobResponse; onReset: () => void }) {
       <div className="video-section">
         <div className="video-phone">
           <video controls playsInline autoPlay muted loop>
-            <source src={f.final_reel} type="video/mp4" />
-            <track kind="subtitles" src={f.subtitles} srcLang="en" label="English" default />
+            <source src={assetUrl(f.final_reel)} type="video/mp4" />
+            <track kind="subtitles" src={assetUrl(f.subtitles)} srcLang="en" label="English" default />
           </video>
         </div>
 
@@ -237,7 +240,7 @@ function Results({ job, onReset }: { job: JobResponse; onReset: () => void }) {
           <div className="meta-card">
             <div className="meta-label">🎙️ Voiceover</div>
             <audio controls style={{ width: '100%', marginTop: '0.25rem', accentColor: '#7c3aed' }}>
-              <source src={f.voiceover} type="audio/mpeg" />
+              <source src={assetUrl(f.voiceover)} type="audio/mpeg" />
             </audio>
           </div>
         </div>
@@ -250,13 +253,13 @@ function Results({ job, onReset }: { job: JobResponse; onReset: () => void }) {
           <div className="before-after">
             <div className="img-card">
               <img
-                src={r.image_path.startsWith('http') ? r.image_path : `/${r.image_path}`}
+                src={assetUrl(r.image_path)}
                 alt="Original room"
               />
               <span className="img-card-label">Original</span>
             </div>
             <div className="img-card">
-              <img src={f.staged_room} alt="AI-staged room" />
+              <img src={assetUrl(f.staged_room)} alt="AI-staged room" />
               <span className="img-card-label">AI Staged ✨</span>
             </div>
           </div>
@@ -350,10 +353,10 @@ function Results({ job, onReset }: { job: JobResponse; onReset: () => void }) {
       {/* Downloads */}
       <div className="section-heading">Downloads</div>
       <div className="downloads-grid">
-        <a className="dl-btn" href={f.final_reel} download>⬇ Final Reel</a>
-        <a className="dl-btn" href={f.staged_room} download>⬇ Staged Image</a>
-        <a className="dl-btn" href={f.voiceover} download>⬇ Voiceover</a>
-        <a className="dl-btn" href={f.subtitles} download>⬇ Subtitles</a>
+        <a className="dl-btn" href={assetUrl(f.final_reel)} download>⬇ Final Reel</a>
+        <a className="dl-btn" href={assetUrl(f.staged_room)} download>⬇ Staged Image</a>
+        <a className="dl-btn" href={assetUrl(f.voiceover)} download>⬇ Voiceover</a>
+        <a className="dl-btn" href={assetUrl(f.subtitles)} download>⬇ Subtitles</a>
         <a className="dl-btn" href={f.output_json} download>⬇ Pipeline JSON</a>
       </div>
 
