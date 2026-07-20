@@ -1,1 +1,10 @@
 target
+node_modules
+.env
+.env.*
+env.json
+.DS_Store
+backend/output/
+backend/output.json
+backend/room.jpg
+backend/empty-room.jpg
