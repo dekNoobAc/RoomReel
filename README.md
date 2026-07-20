@@ -2,7 +2,7 @@
 
 > **One room photo. Eight AI agents. A 15-second 9:16 reel ready to post.**
 
-> 🏁 **Submitted to: [Global AI Hackathon Series with Qwen Cloud](https://qwencloud-hackathon.devpost.com/) — Track 2: Content Creation**
+> 🏁 **Submitted to: [Global AI Hackathon Series with Qwen Cloud](https://qwencloud-hackathon.devpost.com/) — Track 2: AI SHOWRUNNER**
 
 RoomReel is a production-ready autonomous content generation system powered by **Qwen AI (Alibaba Cloud)**. Drop a room photo — a pipeline of specialised AI agents analyses the space, designs a staging brief, edits the room, writes a character-driven story, synthesises a voiceover, generates a 9:16 vertical video, and produces a social post — end to end, without manual intervention.
 
