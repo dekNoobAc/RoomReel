@@ -9,7 +9,8 @@ RoomReel is a production-ready autonomous content generation system powered by *
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](./LICENSE)
 [![Powered by Qwen](https://img.shields.io/badge/Powered%20by-Qwen%20AI-orange)](https://dashscope-intl.aliyuncs.com)
 [![Docker](https://img.shields.io/badge/Docker-jfkongphop%2Froomreel--api-blue)](https://hub.docker.com/r/jfkongphop/roomreel-api)
-[![Live API](https://img.shields.io/badge/Live%20API-roomreel--vxfptqprfq.us--west--1.fcapp.run-brightgreen)](https://roomreel-vxfptqprfq.us-west-1.fcapp.run)
+[![Live API](https://img.shields.io/badge/Live%20API-online-brightgreen)](https://roomreel-vxfptqprfq.us-west-1.fcapp.run)
+[![Frontend](https://img.shields.io/badge/Frontend-room--reel.vercel.app-black?logo=vercel)](https://room-reel.vercel.app/)
 
 ---
 
@@ -19,6 +20,7 @@ RoomReel is a production-ready autonomous content generation system powered by *
 
 | | |
 |---|---|
+| **Frontend** | [room-reel.vercel.app](https://room-reel.vercel.app/) |
 | **Live API** | `https://roomreel-vxfptqprfq.us-west-1.fcapp.run` |
 | **Demo Video** | [youtube.com/watch?v=EGdHJ2Yr7-o](https://youtu.be/EGdHJ2Yr7-o) |
 | **Docker Image** | `docker pull jfkongphop/roomreel-api:latest` |
